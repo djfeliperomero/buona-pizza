@@ -1,0 +1,174 @@
+/* barra de avisos */
+.aviso {
+  overflow: hidden;
+  background: var(--verde-oscuro);
+  color: var(--blanco);
+}
+
+.aviso-cinta {
+  display: flex;
+  width: max-content;
+  animation: deslizar 20s linear infinite;
+}
+
+
+.aviso:hover .aviso-cinta {
+  animation-play-state: paused;
+}
+
+.aviso-grupo {
+  display: flex;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.aviso-grupo li {
+  display: flex;
+  align-items: center;
+  padding: 10px 0;
+  font-size: 16px;
+  font-weight: 700;
+  white-space: nowrap;
+}
+
+
+.aviso-grupo li::after {
+  content: "";
+  width: 8px;
+  height: 8px;
+  margin: 0 32px;
+  border-radius: 50%;
+  background: var(--blanco);
+}
+
+/* barra con logo, menú e iconos */
+.barra {
+  display: flex;
+  align-items: center;
+  gap: 24px;
+  padding: 12px var(--lados);
+}
+
+.barra-logo {
+  width: 112px;
+  margin-right: auto;
+  animation: aparecer-logo 0.7s cubic-bezier(0.2, 0.9, 0.3, 1.2) both;
+}
+
+.barra-logo img {
+  display: block;
+  width: 100%;
+  transition: transform 0.4s ease;
+}
+
+.barra-logo:hover img {
+  transform: rotate(-6deg) scale(1.04);
+}
+
+.menu {
+  display: flex;
+  gap: 36px;
+}
+
+.menu-enlace {
+  position: relative;
+  padding: 10px 0;
+  color: var(--verde-oscuro);
+  font-size: 18px;
+  font-weight: 700;
+  white-space: nowrap;
+}
+
+
+.menu-enlace::after {
+  content: "";
+  position: absolute;
+  bottom: 4px;
+  left: 0;
+  width: 100%;
+  height: 3px;
+  background: var(--rojo);
+  transform: scaleX(0);
+  transform-origin: left;
+  transition: transform 0.3s ease;
+}
+
+.menu-enlace:hover::after,
+.menu-enlace.activo::after {
+  transform: scaleX(1);
+}
+
+.acciones {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin-left: 12px;
+}
+
+.boton-cuenta,
+.boton-carrito {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  min-width: 48px;
+  height: 48px;
+  color: var(--verde-oscuro);
+  font-size: 18px;
+  font-weight: 700;
+  transition: color 0.25s;
+}
+
+.boton-cuenta:hover,
+.boton-carrito:hover {
+  color: var(--rojo);
+}
+
+.acciones svg {
+  width: 27px;
+  height: 27px;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 2;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+
+@keyframes deslizar {
+  to {
+    transform: translateX(calc(-100% / 6));
+  }
+}
+
+@keyframes aparecer-logo {
+  from {
+    opacity: 0;
+    transform: scale(0.6) rotate(-20deg);
+  }
+}
+
+
+@media (max-width: 800px) {
+  .barra {
+    flex-wrap: wrap;
+    gap: 4px;
+    padding: 8px var(--lados);
+  }
+
+  .barra-logo {
+    width: 92px;
+  }
+
+  .menu {
+    order: 3;
+    justify-content: space-between;
+    gap: 12px;
+    width: 100%;
+  }
+
+  .menu-enlace {
+    font-size: 17px;
+  }
+}
