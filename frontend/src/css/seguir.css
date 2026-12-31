@@ -1,0 +1,361 @@
+.seguir {
+  padding: 16px var(--lados) 72px;
+}
+
+/* buscador a la derecha*/
+.buscador {
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  gap: 14px;
+}
+
+.buscador label {
+  color: var(--verde-oscuro);
+  font-size: 19px;
+  font-weight: 600;
+}
+
+.buscador input,
+.buscador button {
+  height: 52px;
+  border: 2px solid var(--verde-oscuro);
+  border-radius: 999px;
+  background: none;
+  color: var(--verde-oscuro);
+  font-family: var(--letra-texto);
+  font-size: 18px;
+}
+
+.buscador input {
+  width: 220px;
+  padding: 0 24px;
+}
+
+.buscador input::placeholder {
+  color: #5c7565;
+}
+
+.buscador button {
+  padding: 0 28px;
+  font-weight: 700;
+  cursor: pointer;
+  transition: letter-spacing 0.25s;
+}
+
+.buscador button:hover {
+  letter-spacing: 0.04em;
+}
+
+.buscador input:focus-visible,
+.buscador button:focus-visible {
+  outline: 3px solid var(--rojo);
+  outline-offset: 3px;
+}
+
+.seguir-error {
+  margin: 48px 0;
+  color: var(--rojo);
+  font-size: 24px;
+}
+
+.pedido-titulo {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 12px 40px;
+  margin-top: 28px;
+  animation: subir 0.7s ease-out both;
+}
+
+.pedido-titulo h1 {
+  color: var(--rojo);
+  font-size: clamp(56px, 10vw, 184px);
+  line-height: 0.9;
+  letter-spacing: -0.045em;
+}
+
+.pedido-titulo p {
+  padding-bottom: 1.2vw;
+  font-size: 20px;
+}
+
+/* recorrido del pedido, --paso va de 0 a 4 */
+.recorrido {
+  --circulo: 60px;
+  position: relative;
+  margin-top: 32px;
+  padding: 52px 0 40px;
+  border-radius: 36px;
+  background: var(--verde-claro);
+}
+
+.recorrido ol {
+  position: relative;
+  display: grid;
+  grid-template-columns: repeat(5, 1fr);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.recorrido li {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  color: var(--verde-oscuro);
+  text-align: center;
+}
+
+.recorrido strong {
+  margin-top: 26px;
+  font-size: 20px;
+  font-weight: 600;
+  line-height: 1.2;
+}
+
+.recorrido small {
+  margin-top: 4px;
+  font-size: 16px;
+}
+
+.recorrido .actual strong {
+  color: var(--rojo);
+  font-weight: 700;
+}
+
+.circulo {
+  display: grid;
+  place-items: center;
+  width: var(--circulo);
+  height: var(--circulo);
+  border: 3px solid var(--verde-oscuro);
+  border-radius: 50%;
+  background: var(--verde-claro);
+}
+
+.listo .circulo {
+  background: var(--verde-oscuro);
+}
+
+/* en el paso actual va la pizza, por eso se esconde el círculo */
+.actual .circulo {
+  visibility: hidden;
+}
+
+.circulo svg {
+  width: 34px;
+  fill: none;
+  stroke: var(--blanco);
+  stroke-width: 3;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+/* línea que une los círculos, la parte oscura es lo avanzado */
+.recorrido-linea {
+  position: absolute;
+  top: calc(52px + var(--circulo) / 2 - 3px);
+  left: 10%;
+  width: 80%;
+  height: 6px;
+  background: #c3d5c6;
+}
+
+.recorrido-linea::after {
+  content: "";
+  display: block;
+  width: calc(var(--paso) * 25%);
+  height: 100%;
+  background: var(--verde-oscuro);
+  animation: avanzar 1.6s cubic-bezier(0.4, 0, 0.2, 1) both;
+}
+
+/* la pizza rueda hasta el estado actual */
+.recorrido-pizza {
+  position: absolute;
+  z-index: 1;
+  top: calc(52px + var(--circulo) / 2);
+  left: calc(10% + var(--paso) * 20%);
+  width: 132px;
+  margin: -66px 0 0 -66px;
+  animation: rodar-pedido 1.6s cubic-bezier(0.4, 0, 0.2, 1) both;
+}
+
+@keyframes avanzar {
+  from {
+    width: 0;
+  }
+}
+
+@keyframes rodar-pedido {
+  from {
+    left: 10%;
+    transform: rotate(-720deg);
+  }
+}
+
+/* entrega y detalle */
+.pedido-datos {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 14px;
+  margin-top: 14px;
+}
+
+.pedido-datos section {
+  padding: 36px 40px 40px;
+  border-radius: 36px;
+  color: var(--blanco);
+  animation: subir 0.7s 0.15s ease-out both;
+}
+
+.entrega {
+  background: var(--verde-oscuro);
+}
+
+.detalle {
+  background: var(--rojo);
+}
+
+.pedido-datos h2 {
+  font-size: clamp(34px, 3.8vw, 60px);
+  letter-spacing: -0.035em;
+}
+
+.pedido-datos dl {
+  margin: 22px 0 0;
+  font-size: 20px;
+}
+
+.pedido-datos dl div {
+  display: flex;
+  justify-content: space-between;
+  gap: 24px;
+  padding: 7px 0;
+}
+
+.pedido-datos dd {
+  margin: 0;
+  font-weight: 600;
+  text-align: right;
+}
+
+.pedido-datos .total {
+  align-items: baseline;
+  margin-top: 12px;
+  padding-top: 18px;
+  border-top: 2px solid var(--blanco);
+  font-weight: 700;
+}
+
+.total dd {
+  font-family: var(--letra-titulo);
+  font-size: clamp(30px, 3vw, 48px);
+  font-weight: 800;
+  line-height: 1;
+}
+
+/* celular: los pasos van uno debajo del otro */
+@media (max-width: 800px) {
+  .seguir {
+    padding-bottom: 48px;
+  }
+
+  .buscador {
+    flex-wrap: wrap;
+    justify-content: flex-start;
+    gap: 8px 10px;
+  }
+
+  .buscador label {
+    width: 100%;
+  }
+
+  .buscador input {
+    flex: 1;
+    width: 0;
+  }
+
+  .recorrido {
+    --circulo: 44px;
+    margin-top: 22px;
+    padding: 20px 0;
+    border-radius: 28px;
+  }
+
+  .recorrido ol {
+    grid-template-columns: 1fr;
+  }
+
+  .recorrido li {
+    display: grid;
+    grid-template-columns: var(--circulo) 1fr;
+    align-content: center;
+    column-gap: 26px;
+    height: 76px;
+    padding-left: 34px;
+    text-align: left;
+  }
+
+  .circulo {
+    grid-row: 1 / 3;
+  }
+
+  .recorrido strong {
+    align-self: end;
+    margin: 0;
+  }
+
+  .recorrido small {
+    margin: 0;
+  }
+
+  .recorrido-linea {
+    top: 58px;
+    left: 53px;
+    width: 6px;
+    height: 304px;
+  }
+
+  .recorrido-linea::after {
+    width: 100%;
+    height: calc(var(--paso) * 25%);
+    animation-name: avanzar-abajo;
+  }
+
+  .recorrido-pizza {
+    top: calc(58px + var(--paso) * 76px);
+    left: 56px;
+    width: 92px;
+    margin: -46px 0 0 -46px;
+    animation-name: rodar-abajo;
+  }
+
+  .pedido-datos {
+    grid-template-columns: 1fr;
+  }
+
+  .pedido-datos section {
+    padding: 28px 24px 30px;
+    border-radius: 28px;
+  }
+
+  .pedido-datos dl {
+    font-size: 18px;
+  }
+}
+
+@keyframes avanzar-abajo {
+  from {
+    height: 0;
+  }
+}
+
+@keyframes rodar-abajo {
+  from {
+    top: 58px;
+    transform: rotate(-720deg);
+  }
+}

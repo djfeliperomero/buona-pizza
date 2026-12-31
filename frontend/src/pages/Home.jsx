@@ -1,4 +1,5 @@
 import { useEffect, useState } from "react";
+import { Link } from "react-router-dom";
 import "../css/home.css";
 
 
@@ -67,7 +68,7 @@ function Home() {
           Pizza artesanal en Coelemu. Haz tu pedido y te lo llevamos a tu casa.
         </p>
 
-        <a href="/catalogo" className="portada-boton">Ver catálogo</a>
+        <Link to="/catalogo" className="portada-boton">Ver catálogo</Link>
 
         <div className="portada-imagen">
           <img src="/pizza.png" alt="Pizza con tres sabores: margarita, pepperoni y hawaiana" />
